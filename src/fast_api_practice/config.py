@@ -3,10 +3,13 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     driver_name: str
     user_name: str
-    database_password:str
-    host:str
-    port:str
-    database:str
+    database_password: str
+    host: str
+    port: str
+    database: str
+    secret_key: str
+    algorithm: str
+    access_token_expire_minutes: int
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
     """

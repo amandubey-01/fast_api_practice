@@ -135,3 +135,7 @@ One small exception worth knowing
 
 # So the rule of thumb: input models contain only what the client is allowed to decide. Title and estimate 
 # are the client's decisions; status is the server's.
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str = "bearer"

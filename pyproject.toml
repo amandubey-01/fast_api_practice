@@ -12,6 +12,8 @@ dependencies = [
     "argon2-cffi>=25.1.0",
     "fastapi[standard]>=0.165.0",
     "psycopg[binary]>=3.3.9",
+    "pyjwt>=2.15.1",
+    "python-multipart>=0.0.34",
     "sqlalchemy>=2.1.9",
 ]
 

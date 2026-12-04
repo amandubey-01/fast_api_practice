@@ -64,6 +64,11 @@ Any time a new schema makes a promise the old data never made, you have to decid
 | **Add a `UNIQUE` constraint** | Old rows may contain duplicates. | Find and fix duplicates first, then add the constraint. |
 | **Add a `CHECK` constraint** | Old rows may violate it. | Clean or fix violating rows, then add the constraint. |
 | **Change a column type** *(e.g., string to integer)* | Old values may not convert. | Add a new column, convert and copy data, then drop the old column. |
-| **Rename a column** | Code and data must switch together. | Rename in the migration and deploy updated code simultaneously *(or use an expand/contract pattern)*. |
-| **Split or merge tables** | Data has to be moved, not just reshaped. | Create the new structure, copy data over, then drop the old structure. |
+| **Rename a column** | Code and data must switch together. | Rename in the migration and deploy the code that uses the new name at the same time. |
+| **Split or merge tables** | Data has to be moved, not just reshaped. | Create the new structure, copy data, then drop the old. |
 
+### **In every case the pattern is the same: loosen, fix the data, then tighten.**
+
+**Two refinements to your framing**
+- It's not only old vs. new schema; it's also old vs. new code. On a live system, the application keeps running while the migration happens. If the new code expects password_hash but the migration hasn't run yet, requests fail, and vice versa. Real deployments handle this by making changes backward compatible, such as adding the nullable column first, deploying code that writes it, backfilling, and only then adding NOT NULL in a later release. For your practice project you can ignore this, but it's the reason big teams split one change into several migrations.
+- Backfilling is a data migration, not a schema migration. Alembic handles both in the same file, but they're different kinds of work. On a large table, the UPDATE in step 2 can lock rows or take a long time, so production backfills are often done in batches. With 4 rows it doesn't matter.

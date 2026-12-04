@@ -18,6 +18,7 @@ class User(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(100))
     email: Mapped[str] = mapped_column(String(255), unique=True, index=True)
+    password_hash: Mapped[str] = mapped_column(String(255))
 
     tasks: Mapped[list["Task"]] = relationship(
         back_populates="user", cascade="all, delete-orphan", passive_deletes=True

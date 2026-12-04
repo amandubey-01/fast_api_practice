@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-
+from .routers import task, user
 
 app = FastAPI()
 
@@ -11,7 +11,5 @@ def health():
     return {"message": "Welcome !!"}
 
 # routes - tasks, users, timelog
-# models - tasks, users, timelog,
-# schemas - 
 
-# required - postgre driver, sqlalchemy, alembic
+app.include_router(user.router)

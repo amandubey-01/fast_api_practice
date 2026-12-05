@@ -71,6 +71,10 @@ class TaskRead(BaseModel):
     total_minutes_worked: float # derived, not a column
     is_running: bool # derived from open session
 
+class TaskUpdate(BaseModel):
+    estimated_minutes: int = Field(gt=0)
+
+
     """
     Key points
     from_attributes=True lets Pydantic read directly from SQLAlchemy objects, so you can return ORM rows from a route.

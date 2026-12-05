@@ -39,7 +39,8 @@ def create_user(user: schemas.UserCreate, db: Session = Depends(get_db)):
     model_dump() produces {"name", "email", "password"}, but your User model has no password column. 
     It has password_hash. SQLAlchemy rejects the unknown keyword ('password' is an invalid keyword 
     argument for User). Overwriting user.password with the hash doesn't fix that, because the key is 
-    still named password. It's also a 
+    still named password. 
+    It's also a 
 
                       bad habit to mutate the input schema, 
 

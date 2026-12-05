@@ -35,11 +35,24 @@ def login(form: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get
 # 1. condition user - exists, password_ok = True. so both get flipped. 
 # if block --> if False or False --> evaluates to if False --> if block is not executed as expected
 
-# 2. any one of the two is False. not will flip one of them to True. 
+# 2. any one of the two is False. not will flip one of them to  True. 
 # if block --> if False or True --> evaluates to if True --> if block will be executed as expected
 
 # 3. both are False, both flipped to True
 #  if block --> if True or True --> evaluates to if True --> if block will be executed as expected.
+
+# The headers parameter in HTTPException allows you to include additional HTTP response headers in the 
+# response sent from the server to the client.
+
+# What does WWW-Authenticate: Bearer mean?
+
+# WWW-Authenticate is a standard HTTP response header, not something specific to FastAPI or Python.
+# It informs the client that the server uses the Bearer authentication scheme.
+# The client generally sends a token in subsequent requests using the Authorization request header:
+# It would work fine without the headers parameter. However, HTTP standards require a WWW-Authenticate 
+# challenge in a 401 response. Including it is appropriate for an API that uses Bearer authentication. 
+# The headers parameter itself is optional in FastAPI, but including this header makes your 401 response 
+# compliant with the HTTP authentication standard.
     
     return schemas.Token(access_token=create_token(user.id))
 

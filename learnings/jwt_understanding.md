@@ -159,3 +159,9 @@ The secret key allows your server to verify that the token was signed by someone
 
 One more thing: JWT signatures **establish integrity and authenticity**, **not confidentiality**. The **client can decode and read the payload.**
 
+
+## Limitations to know about
+
+- A stateless JWT can't be revoked before it expires, which is why the lifetime is short (30 minutes). Longer sessions normally use a refresh token, which is a later addition.
+- Logout is currently just the client discarding the token.
+- Without HTTPS, the token and password are readable in transit, so this is where the local mkcert setup pays off.

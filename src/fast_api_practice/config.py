@@ -15,11 +15,13 @@ class Settings(BaseSettings):
     user_name: str
     database_password: SecretStr
     host: str
-    port: int
+    database_port: int = 5432
     database: str
     secret_key: SecretStr
     algorithm: str
     access_token_expire_minutes: int = Field(gt=0)
+
+    sslmode: str | None = None
 
     @property
     def database_url(self) -> URL:
@@ -28,8 +30,9 @@ class Settings(BaseSettings):
             username=self.user_name,
             password=self.database_password.get_secret_value(),
             host=self.host,
-            port=self.port,
+            port=self.database_port,
             database=self.database,
+            query={"sslmode": self.sslmode} if self.sslmode else {},
         )
 
 

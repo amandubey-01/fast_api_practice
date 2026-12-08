@@ -10,7 +10,7 @@ app.add_exception_handler(TaskError, task_error_handler)
 
 @app.get("/", response_model=None)
 def health() -> dict[str, str]:
-    return {"message": "Welcome !!"}
+    return {"message": "Welcome to my arena!!"}
 
 
 app.include_router(user.router)
